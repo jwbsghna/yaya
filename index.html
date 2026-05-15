@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MLBB V2L Checker</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0b0e18;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: white;
+            overflow: hidden;
+        }
+
+        /* Container Utama */
+        .card {
+            background: #1a1d2b;
+            padding: 30px;
+            border-radius: 25px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid #2d324a;
+        }
+
+        h2 { margin-bottom: 5px; font-size: 22px; color: #ffab40; }
+        p { color: #8a8e9d; font-size: 13px; margin-bottom: 25px; }
+
+        /* Input Group */
+        .input-row { display: flex; gap: 10px; margin-bottom: 20px; }
+        .input-box { flex: 1; text-align: left; }
+        label { display: block; font-size: 11px; color: #5c627a; margin-bottom: 5px; font-weight: bold; }
+        input {
+            width: 100%;
+            padding: 12px;
+            background: #0f121d;
+            border: 1px solid #2d324a;
+            border-radius: 10px;
+            color: white;
+            box-sizing: border-box;
+        }
+
+        /* Tombol */
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(90deg, #ff6b4a, #ff416c);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Overlay Foto Prank */
+        #prank-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background-color: black;
+            background-size: cover;
+            background-position: center;
+            z-index: 9999;
+            display: none; /* Sembunyi dulu */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>🔍 MLBB V2L CHECKER</h2>
+        <p>Validasi Nickname & Status Akun Real-time</p>
+        
+        <div class="input-row">
+            <div class="input-box">
+                <label>USER ID</label>
+                <input type="number" placeholder="12345678">
+            </div>
+            <div class="input-box">
+                <label>ZONE ID</label>
+                <input type="number" placeholder="1234">
+            </div>
+        </div>
+
+        <button id="btn-periksa">PERIKSA AKUN SEKARANG</button>
+    </div>
+
+    <div id="prank-overlay"></div>
+
+    <script>
+        const btn = document.getElementById('btn-periksa');
+        const overlay = document.getElementById('prank-overlay');
+
+        // -- GANTI NAMA FILE DI SINI --
+        const fotoTarget = 'IMG-20251123-WA0035.png'; 
+        // ----------------------------
+
+        btn.addEventListener('click', function() {
+            // Set foto background
+            overlay.style.backgroundImage = `url('${fotoTarget}')`;
+            
+            // Muncul instan (0,001 detik)
+            setTimeout(() => {
+                overlay.style.display = 'block';
+            }, 1); 
+        });
+    </script>
+
+</body>
+</html>
